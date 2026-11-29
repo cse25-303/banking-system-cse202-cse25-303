@@ -17,6 +17,11 @@ public abstract class Customer extends User {
         this.phone = phone;
     }
 
+    /** Can this kind of customer open this kind of account? Business customers override this. */
+    public boolean canOpen(AccountType type) {
+        return true;
+    }
+
     /** An account always belongs to the customer who opens it. */
     public void openAccount(Account account) {
         if (account == null) {

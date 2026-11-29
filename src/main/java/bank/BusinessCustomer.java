@@ -18,6 +18,11 @@ public class BusinessCustomer extends Customer {
         return businessName;
     }
 
+    @Override
+    public boolean canOpen(AccountType type) {
+        return type != AccountType.CHEQUE;
+    }
+
     /** Overrides the parent version to add the Cheque rule. */
     @Override
     public void openAccount(Account account) {

@@ -1,0 +1,31 @@
+{
+  "name": "Banking System (Java 17, Maven, JavaFX desktop)",
+  "image": "mcr.microsoft.com/devcontainers/base:bookworm",
+  "features": {
+    "ghcr.io/devcontainers/features/java:1": {
+      "version": "17",
+      "installMaven": "true",
+      "installGradle": "false"
+    },
+    "ghcr.io/devcontainers/features/desktop-lite:1": {
+      "password": "bank123"
+    }
+  },
+  "containerEnv": {
+    "DISPLAY": ":1",
+    "JAVA_TOOL_OPTIONS": "-Dprism.order=sw"
+  },
+  "forwardPorts": [6080],
+  "portsAttributes": {
+    "6080": {
+      "label": "Desktop: open this to see the app",
+      "onAutoForward": "notify"
+    }
+  },
+  "postCreateCommand": "sudo apt-get update && sudo apt-get install -y --no-install-recommends libgtk-3-0 libgl1 libxtst6 libxxf86vm1 libasound2 fontconfig fonts-dejavu-core && mvn -q compile",
+  "customizations": {
+    "vscode": {
+      "extensions": ["vscjava.vscode-java-pack"]
+    }
+  }
+}

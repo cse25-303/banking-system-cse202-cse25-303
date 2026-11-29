@@ -67,6 +67,11 @@ public abstract class User {
         return true;
     }
 
+    /** Used by an administrator to set a new password for someone who forgot theirs. */
+    public void resetPassword(String newPwd) {
+        passwordHash = hashPassword(newPwd);
+    }
+
     /** Each type of user decides how its name is shown. */
     public abstract String getDisplayName();
 

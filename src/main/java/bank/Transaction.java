@@ -26,6 +26,19 @@ public class Transaction {
         this.timestamp = LocalDateTime.now();
     }
 
+    /** For a transaction that already exists in the database (the DAO uses this to load it). */
+    public Transaction(int transactionId, String accountNumber, TransactionType type, String description,
+                       TransactionStatus status, BigDecimal amount, LocalDateTime timestamp, BigDecimal balanceAfter) {
+        this.transactionId = transactionId;
+        this.accountNumber = accountNumber;
+        this.type = type;
+        this.description = description;
+        this.status = status;
+        this.amount = amount;
+        this.timestamp = timestamp;
+        this.balanceAfter = balanceAfter;
+    }
+
     public int getTransactionId() { return transactionId; }
     public void setTransactionId(int transactionId) { this.transactionId = transactionId; }
     public String getAccountNumber() { return accountNumber; }

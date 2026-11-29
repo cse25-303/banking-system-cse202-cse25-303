@@ -1,37 +1,56 @@
-# CSE202 Banking System: Core Model (Part B, Section 4)
+# Banking System (CSE202 Object Oriented Analysis & Design with Java)
 
-Simple Java classes for the bank. There is no GUI and no database yet; those come in later weeks.
+Student: Oteng Monameng, ID CSE25-303. A JavaFX banking application with a Java core model, controllers and an H2 database accessed through JDBC.
 
-## What is in the project
+## Run it in GitHub Codespaces
 
-    src/bank/
-      User.java, Customer.java, IndividualCustomer.java, BusinessCustomer.java, Administrator.java
-      Account.java, SavingsAccount.java, InvestmentAccount.java, ChequeAccount.java, InterestBearing.java
-      Transaction.java
-      TransactionType.java, TransactionStatus.java, AccountType.java   (enums)
-      BankTest.java                                                    (runs the bank rules and prints the result)
-      EdgeCaseTest.java                                                (44 checks on awkward cases; every line should say PASS)
+1. On the repository page click **Code**, then **Codespaces**, then **Create codespace on main**. The first build takes a few minutes.
+2. If VS Code shows *Restricted Mode*, click **Manage** and **Trust**.
+3. Open the **Ports** tab at the bottom, find port **6080** (Desktop), and click the globe icon to open it in the browser. Click **Connect** and enter the password `bank123`. A small desktop appears.
+4. In the VS Code **Terminal**, run:
 
-## How to run (GitHub Codespaces or any computer with Java 11 or newer)
+```
+bash scripts/run.sh
+```
 
-    mkdir -p out
-    javac -d out src/bank/*.java
-    java -cp out bank.BankTest
-    java -cp out bank.EdgeCaseTest
+5. The login window opens on the desktop tab. On first launch the database is created and **10 sample customers are inserted automatically**.
 
-## Bank rules in the code
+| Role | Username | Password |
+| --- | --- | --- |
+| Administrator | `admin` | `admin123` |
+| Individual customer | `kabo`, `naledi`, `tshepo`, `lesedi`, `mpho`, `onalenna` | `pass123` |
+| Business customer | `kgalagadi_traders`, `delta_logistics`, `okavango_tours`, `baobab_foods` | `pass123` |
 
-| Rule | Where |
-|---|---|
-| Savings needs an opening deposit above 0, never allows withdrawals, pays 0.05% a month | SavingsAccount |
-| Investment needs at least BWP 500.00 to open, allows withdrawals, pays 5% a month | InvestmentAccount |
-| Cheque needs company name and address, allows withdrawals, pays no interest | ChequeAccount |
-| A business customer cannot open a Cheque account | BusinessCustomer.openAccount() |
-| Interest is paid at most once a month | payInterest() in Savings and Investment |
-| Passwords are stored as SHA-256 hashes (create one with User.hashPassword) | User |
-| Money has at most 2 decimal places and must be more than 0 | Account |
-| Account lists and history are read-only from outside, so the rules cannot be skipped | Customer, Account |
+New customers can also register themselves with the **Register** button on the login screen.
 
-## Author
+If the window does not appear, run `echo $DISPLAY` (it should print `:1`) and start the command again with the desktop tab open.
 
-CSE25-303, BSc Computer Systems Engineering, Botswana Accountancy College
+## Run the tests
+
+```
+bash scripts/test.sh
+```
+
+This runs two integration tests. Every line should say PASS.
+
+- `IntegrationTest`: controllers, core model, JDBC and database (38 checks, no screens).
+- `GuiIntegrationTest`: types into the real JavaFX screens, clicks the buttons, then checks the database (28 checks, needs the desktop from step 3).
+
+To insert the sample customers again at any time: `bash scripts/seed.sh` (it skips customers that already exist).
+
+## Project structure
+
+| Package | Layer | Classes |
+| --- | --- | --- |
+| `bank` | Core domain model | `User`, `Customer`, `IndividualCustomer`, `BusinessCustomer`, `Administrator`, `Account`, `SavingsAccount`, `InvestmentAccount`, `ChequeAccount`, `InterestBearing`, `Transaction`, enums |
+| `bank.controller` | Controllers | `LoginController`, `AccountController`, `CustomerController`, `InterestController` |
+| `bank.dao` | Data access (JDBC) | `Database`, `UserDAO`, `AccountDAO`, `TransactionDAO`, `SampleData` |
+| `bank.ui` | Boundary (JavaFX) | `MainApp`, `LoginView`, `RegistrationView`, `AccountView`, `AdminView` |
+
+The database schema is in `docs/schema.sql` and is created by `bank.dao.Database`. The database file is stored in the `data/` folder.
+
+## Account rules
+
+- **Savings:** opening deposit above 0, no withdrawals, 0.05% interest each month.
+- **Investment:** opening deposit of at least BWP 500.00, deposits and withdrawals, 5% interest each month.
+- **Cheque:** for employed individuals (employer name and address required), deposits and withdrawals, no interest. Business customers cannot open one.
